@@ -8,7 +8,7 @@ function storageKey(){return 'mcq-draft-'+current.id}
 function remember(){if(!current)return;try{localStorage.setItem(storageKey(),JSON.stringify(answers))}catch{}}
 async function loadDashboard(){
  const [home,history]=await Promise.all([api('/api/learning/home'),api('/api/scores')]);clockOffset=Date.parse(home.serverTime)-Date.now();const now=Date.now()+clockOffset;
- $('learningQuote').textContent=home.quote;$('accessStatus').textContent=home.exams.length?'Your teacher has approved '+home.exams.length+' exam(s). Open an exam during its scheduled time slot.':'Your registration is complete. Exam access is disabled until a staff member selects you and assigns a chapter and time slot.';
+ $('learningQuote').textContent=home.quote;$('accessStatus').textContent=home.exams.length?'Your teacher has approved '+home.exams.length+' exam(s). Open an exam during its scheduled time slot.':'Your basic practice is enabled above. Scheduled exam access is disabled until staff select you and assign a chapter and time slot.';
  $('waitingControls').hidden=home.exams.length>0;
  $('announcements').innerHTML=home.announcements.map(a=>`<article class="item"><h3>${esc(a.title)}</h3><p class="question-text">${esc(a.message)}</p><small>${esc(a.group_name||'All registered students')} · ${localDate(a.created_at)}</small></article>`).join('')||'<p class="muted">No announcements yet. Check back for updates from your staff.</p>';
  $('savedAttempts').innerHTML=home.active.map(a=>`<article class="item"><strong>${esc(a.title)}</strong><p>Submission deadline: ${localDate(a.deadline)}</p><button data-resume="${a.id}">Resume approved exam</button></article>`).join('')||'<p class="muted">No unfinished approved exams.</p>';

@@ -1,0 +1,208 @@
+[Computer systems]
+CPU|executes program instructions|A computer must carry out a program's instructions.|RAM|SSD|Monitor
+RAM|temporarily holds programs and data currently in use|Several open apps need working memory.|ROM|DVD|Printer
+ROM|keeps stored instructions when power is removed|A device must retain its startup instructions without power.|RAM|Cache|Microphone
+Hardware|means the physical parts of a computer|A learner groups a keyboard, circuit board and screen together.|Software|Data|Algorithm
+Software|means programs that tell hardware what to do|A learner groups a browser, game and word processor together.|Hardware|Electricity|Paper output
+Input|means data or instructions entering a computer|A user enters a name into an online form.|Output|Storage|Deletion
+Output|means information produced by a computer|A computer displays a calculated total.|Input|Storage only|Data entry
+Processing|means performing operations on data|A computer multiplies price by quantity.|Input|Printing|Archiving
+Storage|keeps data for later use|A pupil saves a presentation to open next week.|Typing|Displaying|Calculating
+Motherboard|is the main circuit board connecting internal components|A technician connects the CPU and memory to the main board.|Keyboard|Router|Projector
+Cache|is small fast memory used near or within the CPU|A processor needs quick access to frequently used instructions.|Optical disc|Cloud backup|Ink cartridge
+Clock speed|measures CPU clock cycles per second|A specification gives a processor's frequency in gigahertz.|Screen resolution|Storage capacity|Printer speed
+CPU core|is a processing unit within a processor|A processor has four units able to work on instructions.|USB socket|Image pixel|File extension
+Embedded system|is a computer built into a device for a specific purpose|A washing machine uses a controller for its wash cycle.|General-purpose laptop|Spreadsheet file|External disk
+General-purpose computer|can run programs for many different tasks|A laptop is used for drawing, writing and calculations.|Wash-cycle controller|Thermostat controller|Traffic-light controller
+Desktop computer|is normally used at a fixed desk with mains power|A school buys fixed workstations for its computer lab.|Smartwatch|Tablet|Fitness tracker
+Laptop|is a portable computer with a built-in keyboard and screen|A pupil needs a folding computer to carry between lessons.|Desktop tower|Network switch|Laser printer
+Tablet|is a portable computer mainly operated through a touchscreen|A pupil uses a flat touch device with a stylus.|Desktop tower|Standalone scanner|Network cable
+Smartphone|combines mobile communication with computing apps|A pupil uses one pocket device for calls and navigation.|Projector|Desktop monitor|USB flash drive
+Wearable computer|is designed to be worn on the body|A watch runs apps and records activity.|Desktop keyboard|Office printer|Network switch
+Server|provides services or resources to other computers|One school computer supplies shared files to many pupils.|Passive speaker|Mouse|Paper notebook
+Client|requests a service from a server|A pupil's browser requests a page from a web server.|Ink cartridge|Power supply|Printer drum
+Peripheral|is an input output or storage device connected to a computer|A class groups external keyboards and printers by their connection to a computer.|CPU instruction|Program loop|Binary digit
+Power supply unit|converts incoming power to electrical power needed by components|A desktop needs suitable electrical power for its internal parts.|Sound card|Scanner|Spreadsheet
+Cooling fan|moves air to help remove heat|A processor becomes hot while running demanding programs.|Barcode reader|Optical disc|Touchpad
+[Input and output]
+Keyboard|enters letters numbers and commands|A learner needs to type a long essay.|Speaker|Monitor|Projector
+Mouse|moves a pointer and selects desktop items|A learner clicks icons on a desktop computer.|Microphone|Printer|Scanner
+Touchpad|controls a pointer using a finger on a flat pad|A laptop user moves the pointer without an external mouse.|Speaker|Webcam|Projector
+Microphone|captures sound as input|A pupil records spoken feedback.|Speaker|Monitor|Printer
+Webcam|captures live images or video as input|A class needs live video for an online meeting.|Speaker|Keyboard|Laser printer
+Scanner|captures a digital image of a paper document|A teacher needs a digital copy of a printed drawing.|Projector|Speaker|Monitor
+Barcode reader|reads striped patterns used to identify items|A shop assistant scans a product's striped label.|Microphone|Inkjet printer|Speaker
+QR code reader|reads two-dimensional patterned codes|A pupil scans a square patterned code to open a school link.|Speaker|Plotter|Temperature sensor
+Touchscreen|combines displayed output with touch input|A user reads a menu and taps its on-screen buttons.|Ordinary speaker|Basic microphone|Output-only projector
+Joystick|controls direction by moving a stick|A flight simulator needs a hand-operated direction controller.|Printer|Microphone|Scanner
+Graphics tablet|accepts drawings made using a pen or stylus|An artist wants precise pen input for digital drawing.|Speaker|Projector|Barcode reader
+Fingerprint scanner|captures a person's fingerprint pattern|A device checks identity using a finger pattern.|Light sensor|Printer|Speaker
+Temperature sensor|measures how hot or cold something is|A greenhouse controller needs a temperature reading.|Microphone|Barcode reader|Keyboard
+Light sensor|measures light levels|A system switches lamps on when it becomes dark.|Humidity sensor|Microphone|Barcode reader
+Pressure sensor|measures force per unit area|A tyre-monitoring system needs a pressure reading.|Light sensor|Camera|Keyboard
+Motion sensor|detects movement|A security lamp turns on when someone approaches.|Printer|Speaker|Humidity sensor
+Humidity sensor|measures moisture in the air|A greenhouse controller monitors air moisture.|Barcode reader|Light sensor|Microphone
+Monitor|displays visual output|A pupil needs to see text and images from a desktop computer.|Keyboard|Scanner|Microphone
+Projector|displays computer images on a large surface|A teacher wants the whole class to see a presentation on a wall.|Scanner|Microphone|Mouse
+Speaker|produces sound output|A class needs to hear audio from a computer.|Microphone|Webcam|Keyboard
+Headphones|provide sound output mainly for one listener|A pupil needs to listen without disturbing classmates.|Microphone|Scanner|Mouse
+Printer|produces a paper copy of digital information|A teacher needs a paper version of a document.|Webcam|Keyboard|Temperature sensor
+Plotter|produces precise large drawings using controlled drawing movements|An engineering office needs large precise line drawings.|Microphone|Barcode scanner|Mouse
+Actuator|turns a control signal into a physical action|An automatic system must move a greenhouse vent.|Temperature sensor|Light sensor|Microphone
+Motor|creates rotational movement from electrical energy|A robot controller needs to turn a wheel.|Camera|Barcode reader|Light sensor
+[Files and storage]
+SSD|stores data electronically without moving mechanical parts|A laptop needs fast long-term storage without spinning disks.|RAM|Optical mouse|Cooling fan
+Hard disk drive|uses magnetic storage on rotating platters|A specification describes a magnetic drive with spinning disks.|SSD|ROM chip|Touchpad
+USB flash drive|is a small portable solid-state storage device|A pupil carries files using a USB storage stick.|Projector|Microphone|Network switch
+Optical disc|is read using laser light|A drive uses a laser to read a DVD.|Magnetic tape|RAM module|Paper punch card
+Magnetic tape|stores data sequentially on a long magnetic strip|An organisation archives backups that rarely need quick random access.|CPU cache|Keyboard|Touchscreen
+Cloud storage|keeps files on remote servers accessed through a network|A learner saves files online to access from another device.|Local RAM|Printer memory only|Paper folder
+Backup|is an additional copy kept to recover lost data|A learner copies important work to a separate device for recovery.|Shortcut|File extension|Screen resolution
+Restore|recovers data from a backup|A pupil brings back a deleted project using a saved backup.|Format|Compress|Rename
+File|is a named collection of stored data|A saved essay has its own name and contents.|CPU core|Network cable|Power supply
+Folder|organises files and subfolders|A learner groups science documents in one location.|Pixel|Password|Processor
+File extension|is the ending that often identifies a file type|A learner checks .png at the end of a filename.|Folder owner|CPU frequency|Network address
+Filename|is the name used to identify a saved file|A pupil changes Untitled1 to My_Science_Project.|Clock speed|Screen size|Memory address
+File path|describes a file's location within a storage system|A learner follows Documents then Science then report.docx.|Colour depth|Processor core|Password strength
+Read-only permission|allows viewing without saving changes to the original file|Classmates may open a handout but must not change the original.|Edit permission|Administrator access|Delete permission
+Edit permission|allows authorised changes to a file|A project partner needs to update a shared document.|Read-only permission|View-only access|Print-only access
+Delete|removes an item from its current storage location|A pupil intentionally removes an unwanted file.|Rename|Copy|Open
+Rename|changes an item's name without changing its contents|A pupil corrects a spelling mistake in a filename.|Delete|Format|Encrypt
+Copy|creates another instance while keeping the original|A pupil wants the same file in two folders.|Move|Delete|Rename
+Move|changes an item's location without keeping the original there|A learner transfers a file from Downloads to Homework.|Copy|Print|Zoom
+Compression|reduces the amount of storage needed for data|A pupil needs a smaller file for an upload limit.|Formatting|Printing|Renaming
+Lossless compression|allows original data to be recovered exactly|A text document must become smaller without losing any letters.|Lossy compression|Cropping|Downsampling
+Lossy compression|removes some information to reduce file size|A photo becomes smaller by permanently discarding some image detail.|Lossless compression|Exact copying|File renaming
+Encryption|transforms data so it is unreadable without the appropriate key|A stolen storage device should not reveal readable private files.|Compression|Renaming|Sorting
+Archive|collects files for storage or distribution and may compress them|A learner groups several files into one ZIP file.|Shortcut|Pixel|CPU cache
+Storage capacity|is the amount of data a storage device can hold|A pupil compares a 128 GB device with a 256 GB device.|Screen brightness|Clock speed|Print resolution
+[Software and applications]
+Operating system|manages hardware resources and provides services for applications|A computer must manage memory, files and running programs.|Spreadsheet|Slide presentation|Photo file
+Application software|helps users carry out particular tasks|A pupil uses a drawing program to make a poster.|Power supply|Device cable|RAM chip
+System software|supports the operation of the computer itself|A learner groups operating systems and device drivers together.|Presentation slides|Saved photographs|Email messages
+Device driver|helps an operating system communicate with a device|A new printer needs software that lets the computer control it.|Text document|Image pixel|Network cable
+Utility software|performs maintenance or support tasks|A program checks storage for errors and manages backups.|Video clip|Essay file|Printer cartridge
+Graphical user interface|uses visual items such as icons and windows for interaction|A pupil opens apps by clicking icons and menus.|Command-line interface|Machine-code listing|Paper questionnaire
+Command-line interface|accepts typed text commands|A technician types commands at a text prompt.|Touch-only menu|Desktop wallpaper|Printed timetable
+Word processor|creates and edits formatted text documents|A pupil needs headings, paragraphs and page numbers in an essay.|Database engine|Media player|Network switch
+Spreadsheet|organises cells and performs calculations using formulas|A pupil calculates totals and averages for a class budget.|Video player|Drawing canvas|Antivirus scanner
+Presentation software|creates sequences of slides|A group prepares visual slides for a classroom talk.|File compressor|Database server|Device driver
+Database software|stores structured records for searching and updating|A library wants to store and search book records.|Image viewer|Audio player|Slide transition tool
+Web browser|retrieves and displays web content|A learner opens a school website using its address.|Spreadsheet formula|Printer driver|File extension
+Image editor|changes or creates digital pictures|A pupil crops a photo and adjusts brightness.|Database table|Antivirus utility|Compiler
+Media player|plays audio or video files|A teacher plays a saved educational video.|Spreadsheet|File manager|Printer driver
+File manager|helps users browse and organise files and folders|A learner copies, moves and renames saved files.|Media player|Slide editor|Printer driver
+Antivirus software|detects or blocks known and suspicious malicious software|A school scans downloaded files for malware.|Word processor|Photo viewer|Screen recorder
+Software update|installs fixes improvements or security changes|A developer releases a patch to fix a software flaw.|File rename|Screen zoom|Folder copy
+User account|identifies a user and their permitted access|Each pupil signs in to their own school computing profile.|File extension|Monitor port|CPU fan
+Administrator account|has elevated permissions to manage a system|An authorised technician installs system software for all users.|Guest-only account|Read-only document|Browser bookmark
+Multitasking|allows an operating system to manage several tasks apparently at once|A pupil listens to audio while writing a document.|File compression|Disk formatting|Screen printing
+Clipboard|temporarily holds copied or cut content for pasting|A pupil copies a paragraph before pasting it elsewhere.|Recycle bin|CPU fan|Printer tray
+Undo|reverses a recent editing action where supported|A pupil accidentally deletes a sentence and wants it back immediately.|Save as|Print preview|Find
+Find|searches for matching content in a document|A pupil locates every use of a word in an essay.|Print|Paste|Close
+Save as|saves a file under a chosen name location or format|A pupil wants a separate document copy with a new name.|Undo|Zoom|Cut
+Print preview|shows how a document is expected to appear when printed|A teacher checks page breaks before using paper.|Spell check|File rename|Audio playback
+[Networks and the internet]
+Computer network|connects devices so they can exchange data|A school links computers to share files and printers.|Standalone calculator|Paper filing system|Disconnected storage shelf
+LAN|covers a relatively small local area|Computers within one school building are connected together.|WAN|Image file|CPU cache
+WAN|connects devices across a large geographical area|A company links offices in different countries.|LAN only|Single keyboard cable|One processor core
+Internet|is a global network of interconnected networks|Networks around the world exchange data.|One school folder|One web browser|One local printer
+World Wide Web|is linked pages and resources accessed over the internet|A learner follows hyperlinks between websites.|All internet services together|A keyboard layout|A storage chip
+Router|directs data between networks|A home network sends data towards other networks through a device.|Keyboard|Monitor|Ink cartridge
+Network switch|connects devices within a wired local network|A lab connects many wired computers to the same LAN.|Microphone|Projector|Spreadsheet
+Wireless access point|allows wireless devices to join a network|Tablets need a wireless connection to the school's LAN.|Barcode reader|Printer drum|CPU fan
+Ethernet cable|carries data over a wired network link|A desktop needs a physical wired LAN connection.|HDMI display cable|Power cable|Audio-only cable
+Wi-Fi|provides a wireless local network connection|A laptop joins a local network without an Ethernet cable.|USB charging|Paper printing|Offline typing
+Bandwidth|describes the data-carrying capacity of a connection|A class compares the maximum data rate of two network links.|File ownership|Screen brightness|Printer ink level
+Latency|is the delay before data arrives or a response returns|A player notices a delay between an action and a network response.|Storage capacity|Pixel count|Page margin
+Download|transfers data from a remote system to a local device|A learner saves a worksheet from the school server to a laptop.|Upload|Delete|Print
+Upload|transfers data from a local device to a remote system|A pupil sends a completed project to an online classroom.|Download|Rename|Crop
+URL|identifies the location of a resource on the web|A learner types a web page's address into the address bar.|RAM capacity|Colour depth|CPU frequency
+Domain name|is a human-readable name associated with internet addressing|A learner uses a website name instead of remembering its numeric address.|Password hash|Image resolution|File size
+IP address|identifies a device or network interface for IP communication|A network needs an address for delivery of an IP packet.|Font name|Filename suffix|Printer colour
+DNS|translates domain names into IP addresses|A browser needs the address associated with a website name.|RAM|GUI|SSD
+HTTPS|uses encryption to protect web communication in transit|A browser uses an encrypted connection to a website.|Plain HTTP|Offline editing|File renaming
+Search engine|helps find web resources using search terms|A pupil enters keywords to find information online.|Printer driver|Operating-system kernel|Audio cable
+Hyperlink|connects to another resource when activated|Clicking highlighted text opens another page.|Pixel|CPU core|Spreadsheet value
+Email|exchanges electronic messages between addresses|A teacher sends an electronic message to a pupil's school address.|Screen projection|Local file renaming|Mouse movement
+Email attachment|is a file sent with an email message|A teacher includes a worksheet file in an email.|Subject line|Recipient address|Email signature only
+Packet|is a unit of data sent across a network|A large message is split into smaller units for transmission.|Printer cartridge|Processor fan|Screen pixel
+Bluetooth|provides short-range wireless communication between nearby devices|A learner connects nearby wireless headphones to a tablet.|Optical-disc reading|Paper scanning|Long-distance satellite link
+[Safety and responsible use]
+Strong passphrase|uses a long hard-to-guess combination of words or characters|A pupil wants a password that is difficult to guess.|Using the username alone|Using 123456|Sharing one class password
+Unique passwords|limit harm when one account's password is exposed|A game account is breached but a pupil wants other accounts protected.|Reusing one password everywhere|Posting passwords publicly|Removing all passwords
+Two-factor authentication|requires two different types of proof to sign in|An account uses a password plus an authenticator code.|Entering the same password twice|Using a shorter password|Sharing a security code
+Password manager|stores and helps generate passwords in a protected vault|A pupil needs to manage many different strong passwords.|Public spreadsheet of passwords|Shared classroom wall display|Unprotected social post
+Phishing|tries to trick people into revealing information or taking unsafe actions|A fake school email asks a pupil to sign in on a copied website.|Legitimate offline backup|Normal file compression|Authorised spell checking
+Malware|is software designed to cause harm or unauthorised actions|A downloaded program secretly damages files.|A normal saved photograph|A printed timetable|A keyboard key
+Ransomware|blocks access to data and demands payment|Malicious software encrypts school files and demands money.|Word-processing software|Printer driver|Spreadsheet formula
+Spyware|secretly collects information about users|A program records browsing activity without the user's knowledge.|Drawing application|Normal calculator|Offline dictionary
+Firewall|filters network traffic according to rules|A school needs rules that block unwanted network connections.|Scanner|Monitor|Spreadsheet
+Security patch|fixes a software security weakness|A developer publishes a fix for a vulnerability.|New wallpaper|Renamed folder|Larger font
+Personal data|is information relating to an identifiable person|A school protects pupils' names and contact details.|Anonymous weather averages|A multiplication table|A generic instruction manual
+Consent|means informed agreement to an action|A pupil asks a friend before posting a photo of them.|Assuming silence always means yes|Copying without asking|Sharing secretly
+Privacy settings|control who can access information on a service|A pupil limits a profile to approved contacts.|CPU clock settings|Printer quality settings|Page margin settings
+Digital footprint|is the trail of information left by online activity|A pupil considers how posts and comments may remain discoverable.|Physical shoe size|Screen resolution|Battery capacity
+Cyberbullying|uses digital communication to repeatedly harm or intimidate someone|A pupil receives repeated abusive messages in a group chat.|Respectful disagreement|Authorised feedback|A normal software update
+Trusted adult|can help a child respond to unsafe or upsetting online situations|A pupil receives threatening messages and needs support.|Unknown sender demanding secrecy|Stranger asking for passwords|Anonymous payment request
+Block and report|uses platform tools to limit harmful contact and notify moderators|A pupil wants to stop abusive messages and alert the service.|Reply with more abuse|Share private details|Forward abuse to everyone
+Copyright|protects creators' rights over original work|A learner checks whether they may reuse someone else's illustration.|A network speed limit|A storage capacity label|A login timeout
+Attribution|acknowledges the source or creator of material|A pupil credits an image's author as its licence requires.|Removing the creator's name|Claiming all work as their own|Hiding every source
+Plagiarism|presents someone else's work as one's own without proper acknowledgement|A pupil copies an online paragraph and claims to have written it.|Original summary with citation|Brief quotation with credit|Original drawing
+Licence|states permitted ways to use software or content|A pupil checks conditions before reusing an online image.|Monitor refresh rate|CPU temperature|USB connector shape
+Source checking|compares authority evidence and independent sources|A surprising online claim needs verification before sharing.|Trusting the first result automatically|Judging truth by font colour|Sharing without reading
+Logging out|ends an authenticated session on a service|A pupil finishes using an account on a shared school computer.|Only turning down brightness|Only closing one document|Sharing the password
+Screen lock|protects access while a user is briefly away|A pupil leaves a laptop for a short break and wants it protected.|Leaving the account open|Removing the password|Posting login details
+Ergonomics|adapts a workspace to reduce strain|A pupil adjusts chair height and screen position.|File compression|Network addressing|Password guessing
+[Programming foundations]
+Algorithm|is a finite ordered set of steps for solving a problem|A pupil writes clear steps to calculate a rectangle's area.|A random list of words|A hardware socket|An image colour
+Program|is instructions written for a computer to execute|A pupil writes code that a computer can run.|A paper printer tray|A storage cable|A screen pixel
+Sequence|runs instructions in a specified order|A robot must move forward, turn, then stop.|Selection|Repetition only|Random guessing
+Selection|chooses instructions based on a condition|A program displays Pass only when a score reaches a threshold.|Unconditional repetition|File compression|Screen drawing only
+Iteration|repeats a set of instructions|A program performs the same action for each name in a list.|One-time input only|File renaming|Hardware replacement
+Variable|is a named value that can change during a program|A program updates a player's score during a game.|Fixed constant only|Network cable|Read-only manual
+Constant|is a named value intended not to change during execution|A program stores its fixed maximum score in a named value.|Changing counter|User's latest input|New random choice each time
+Integer|is a whole-number data type|A class count must be stored without a fractional part.|Boolean|Character|Real number only
+Real number|can represent a value with a fractional part|A program stores a measured height of 1.65 metres.|Integer-only type|Boolean|Single character
+String|is a sequence of characters|A program stores a pupil's name as text.|Boolean|Integer-only value|Network switch
+Boolean|represents one of two logical values such as true or false|A program records whether a door is open.|Image file|Real-number measurement|Long text paragraph
+Assignment|stores a value in a variable|The instruction score = 5 gives score a new value.|Comparison only|Output only|Commenting
+Comparison|tests the relationship between values|A program tests whether age is at least 12.|File saving|Keyboard cleaning|Memory installation
+Input statement|reads data into a running program|A program asks for a name and reads the response.|Output statement|Comment|Loop end marker
+Output statement|sends information from a program to a user or destination|A program displays the calculated total.|Input statement|Variable declaration only|Silent comparison
+Comment|adds human-readable notes not executed as program actions|A programmer explains why a section of code is needed.|Executable loop body|User input value|CPU register
+Syntax error|breaks a programming language's grammar rules|A programmer forgets a required closing bracket.|Correct output|Valid data entry|Working comparison
+Logic error|makes valid code produce an unintended result|A program subtracts prices when it should add them.|Correctly placed bracket|Valid comment|Normal filename
+Debugging|finds and fixes faults in a program|A pupil investigates why a game awards the wrong score.|Buying a monitor|Printing an essay|Renaming a folder
+Trace table|records how values change while steps are followed|A learner tracks variable values after each instruction.|Printer queue|File archive|Slide template
+Test data|is chosen input used to check a program's behaviour|A pupil tries normal, boundary and invalid ages in a program.|Only the final logo|Only a keyboard label|Only the program title
+Boundary value|lies at or next to a limit used in a test|A program accepts ages 10 to 15 and a pupil tests its upper limit.|An unrelated filename|A random screen colour|A printer serial number
+Pseudocode|describes algorithm steps in structured language-independent form|A pupil plans an algorithm before choosing a programming language.|CPU machine instructions only|An image format|An audio waveform
+Flowchart|represents algorithm steps using connected symbols|A pupil draws start, process and decision shapes linked by arrows.|A file extension|An email attachment|A network password
+Decomposition|breaks a complex problem into smaller parts|A team divides an app into login, quiz and reporting tasks.|Combining all tasks without planning|Deleting all requirements|Guessing the final answer
+[Data and digital media]
+Bit|is one binary digit with value 0 or 1|A learner describes the smallest basic unit in binary data.|Byte|Kilobyte|Character string
+Byte|is a group of eight bits|A learner groups exactly eight binary digits together.|Nibble|Pixel|Processor core
+Nibble|is a group of four bits|A learner divides an eight-bit byte into two equal groups.|Byte|Megabyte|Word-processing page
+Binary|is a base-two number system using 0 and 1|A class studies the number system commonly used for digital representation.|Denary|Hexadecimal|Roman numerals
+Denary|is a base-ten number system using digits 0 to 9|A learner writes ordinary base-ten values.|Binary|Hexadecimal|A character encoding only
+Hexadecimal|is base sixteen using digits 0 to 9 and letters A to F|A learner reads values using six extra symbols after 9.|Binary|Denary|Base five
+Pixel|is an individual picture element in a bitmap image|A learner zooms into a bitmap and sees tiny coloured squares.|Audio sample|CPU core|Network packet
+Resolution|describes the pixel dimensions of an image or display|Two images are compared by their width and height in pixels.|Audio pitch|Password length|Processor frequency
+Colour depth|is the number of bits used for each pixel's colour|An image needs more possible colour values for each pixel.|Screen physical width|Audio duration|Network latency
+Bitmap image|stores a picture as a grid of pixels|A picture records a colour value for each point in a grid.|Plain text paragraph|Audio-only recording|Program comment
+Vector image|describes graphics using shapes and mathematical properties|A logo should scale cleanly using lines and curves.|Fixed grid of photo pixels only|Uncompressed sound sample|Plain email address list
+Character set|maps characters to codes|A computer needs numeric codes for letters and punctuation.|Printer tray|Network switch|Mouse mat
+ASCII|is a character encoding standard with a basic 128-character set|A lesson discusses a basic seven-bit encoding for English letters and controls.|A printer brand|A storage connector|A screen-size unit
+Unicode|provides codes for characters from many writing systems|A document needs Arabic, Japanese and many other scripts.|Only a fixed set of English capitals|A network cable standard|A printer ink type
+Analogue signal|can vary continuously over a range|A microphone detects continuously varying air-pressure changes.|Sequence limited to two discrete values|Fixed text string|Folder path
+Digital data|uses discrete values to represent information|A recording stores sound measurements as numerical values.|Unrecorded air vibrations only|Continuous pencil pressure only|Unmeasured temperature change
+Sampling|takes measurements of a signal at intervals|A computer measures a sound's amplitude repeatedly.|Renaming the sound file|Printing an audio label|Deleting every recording
+Sample rate|is the number of samples taken per second|Recordings are compared by how often sound measurements are taken.|Image width|Password age|Page count
+Sample resolution|is the number of bits used for each audio sample|A sound system changes from 8-bit to 16-bit samples.|Number of monitor pixels|Number of printed pages|Number of CPU fans
+Metadata|is data describing other data|A photo records its dimensions, capture date and camera model.|Only the visible picture scene|Only a keyboard key|Only a computer's power supply
+Data type|describes the kind of value stored|A programmer decides whether a field stores text or a number.|Printer cable length|Screen brightness level|Mouse colour
+Validation|checks whether data follows specified rules|An age field rejects values outside a permitted range.|Checking against original paper only|Making a backup|Changing a monitor setting
+Verification|checks that entered or copied data matches its source|A pupil compares typed names with the original register.|Checking only a permitted range|Compressing a file|Sorting a folder
+Presence check|tests whether a required value has been entered|A form refuses to submit when the name field is empty.|Range check|Length check only|Checksum calculation
+Range check|tests whether a value lies between specified limits|A form accepts scores only from 0 to 100.|Presence check only|File backup|Colour adjustment

@@ -1,3 +1,4 @@
+import {basicPracticeRequest} from './basic-practice.js';
 import {loginActivityRequest} from './login-activity.js';
 import {studentBoundary,accessRequest} from './access.js';
 import {classroomRequest} from './classroom.js';
@@ -171,6 +172,7 @@ async function handle(request,env){
 
  const activity=await loginActivityRequest(request,env,login);if(activity)return activity;
  if(login?.role==='student'&&route.startsWith('/api/teaching/'))return json({error:'This browser tab is signed in as a student. Open Staff login and sign in with your staff account, then reload this page.',code:'STAFF_LOGIN_REQUIRED'},403);
+ const basic=await basicPracticeRequest(request,env,login,body);if(basic)return basic;
  const boundary=await studentBoundary(request,env,login,body);if(boundary)return boundary;
  const access=await accessRequest(request,env,login,body);if(access)return access;
  const mfa=await mfaRequest(request,env,login,body,verify);if(mfa)return mfa;
