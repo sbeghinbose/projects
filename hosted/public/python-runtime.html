@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src blob:; connect-src https://cdn.jsdelivr.net;"><title>Python runtime</title></head><body><script>
+// This page runs inside an opaque-origin sandbox. It receives only code and input,
+// never session cookies or account data. Python executes in a disposable worker.
+function pythonWorker(){
+ let py=null;
+ async function boot(){importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');py=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'});postMessage({type:'ready'})}
+ const ready=boot().catch(e=>postMessage({type:'load-error',text:String(e.message||e)}));
+ onmessage=async event=>{if(event.data.type!=='run')return;await ready;if(!py)return;let output='',failed=false;const decoder=new TextDecoder();
+  const write=buffer=>{const text=decoder.decode(buffer,{stream:true});if(output.length+text.length>12000)throw Error('Output limit reached (12,000 characters).');output+=text;return buffer.length};
+  py.setStdout({write});py.setStderr({write});const input=String(event.data.input||'').replace(/\r/g,'').split('\n');if(!event.data.input)input.length=0;let line=0;py.setStdin({stdin:()=>line<input.length?input[line++]:null});
+  const globals=py.toPy({__name__:'__main__'});postMessage({type:'running'});
+  try{const result=await py.runPythonAsync(event.data.code,{globals});if(result?.destroy)result.destroy()}catch(e){failed=true;output=output.slice(0,5500)+(output?'\n':'')+String(e.message||e).slice(-6000)}finally{globals.destroy();postMessage({type:'done',output:output.slice(0,12000),status:failed?'error':'success'})}
+ };
+}
+let channel='',worker=null,loadTimer=null,runTimer=null;
+const send=data=>parent.postMessage({...data,channel},'*');
+function stop(text){clearTimeout(loadTimer);clearTimeout(runTimer);worker?.terminate();worker=null;send({type:'stopped',text})}
+function init(){if(worker)return;send({type:'loading'});const blob=new Blob(['('+pythonWorker.toString()+')()'],{type:'text/javascript'}),url=URL.createObjectURL(blob);worker=new Worker(url);URL.revokeObjectURL(url);loadTimer=setTimeout(()=>stop('Python could not load. Check your connection and try again.'),90000);worker.onerror=event=>{stop('Python could not start: '+event.message)};worker.onmessage=event=>{const d=event.data;if(d.type==='ready')clearTimeout(loadTimer);if(d.type==='running')runTimer=setTimeout(()=>stop('Program stopped after 10 seconds. Check for an endless loop.'),10000);if(d.type==='done')clearTimeout(runTimer);if(d.type==='load-error'){clearTimeout(loadTimer);worker.terminate();worker=null}send(d)}}
+addEventListener('message',event=>{if(event.source!==parent)return;const d=event.data;if(d.type==='init'&&typeof d.channel==='string'){channel=d.channel;init();return}if(d.channel!==channel)return;if(d.type==='stop'){stop('Program stopped.');return}if(d.type==='run'){if(typeof d.code!=='string'||d.code.length>20000||typeof d.input!=='string'||d.input.length>4000)return;worker?.postMessage({type:'run',code:d.code,input:d.input})}});
+</script></body></html>

@@ -1,0 +1,56 @@
+import {selectedStudents} from './access.js';
+const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
+const one=(db,s,...a)=>db.prepare(s).bind(...a).first();
+const read=async(db,s,...a)=>(await db.prepare(s).bind(...a).all()).results;
+const valid=(s,n)=>typeof s==='string'&&s.length<=n;
+const teacher=u=>['staff','admin'].includes(u.role);
+const own=(u,l)=>l&&(u.role==='admin'||u.id===l.owner_id);
+function members(db,id,ids){const statements=[];for(let i=0;i<ids.length;i+=25){const group=ids.slice(i,i+25);statements.push(db.prepare('INSERT INTO python_members(lesson_id,student_id) VALUES '+group.map(()=>'(?,?)').join(',')).bind(...group.flatMap(student=>[id,student])))}return statements}
+export async function pythonRequest(request,env,u,b={}){
+ const path=new URL(request.url).pathname;if(!path.startsWith('/api/python/'))return null;
+ if(!u)return json({error:'Please sign in to use Python.'},401);
+ const db=env.DB,m=request.method;
+ if(path==='/api/python/scratch'){
+  if(m==='GET')return json(await one(db,'SELECT code,output,updated_at FROM python_scratch WHERE user_id=?',u.id)||{code:'print("Hello, world!")\n',output:''});
+  if(m==='POST'){if(!valid(b.code,20000)||!valid(b.output,12000))return json({error:'Keep programs under 20,000 characters and output under 12,000 characters.'},400);await db.prepare('INSERT INTO python_scratch(user_id,code,output) VALUES (?,?,?) ON CONFLICT(user_id) DO UPDATE SET code=excluded.code,output=excluded.output,updated_at=CURRENT_TIMESTAMP').bind(u.id,b.code,b.output).run();return json({message:'Private practice saved.'})}
+ }
+ if(path==='/api/python/lessons'){
+  if(m==='POST'&&!teacher(u))return json({error:'Only staff can create Python lessons.'},403);
+  if(m==='GET')return json(teacher(u)?await read(db,'SELECT l.id,l.title,l.closed,l.updated_at,u.username teacher,(SELECT COUNT(*) FROM python_members m WHERE m.lesson_id=l.id) students FROM python_lessons l JOIN users u ON u.id=l.owner_id WHERE (?=1 OR l.owner_id=?) ORDER BY l.updated_at DESC LIMIT 100',u.role==='admin'?1:0,u.id):await read(db,'SELECT l.id,l.title,l.closed,l.updated_at,u.username teacher FROM python_lessons l JOIN python_members m ON m.lesson_id=l.id JOIN users u ON u.id=l.owner_id WHERE m.student_id=? ORDER BY l.updated_at DESC LIMIT 100',u.id));
+  if(m==='POST'&&teacher(u)){
+   const ids=await selectedStudents(db,b.studentIds);if(!ids||!valid(b.title,160)||!b.title.trim()||!valid(b.prompt,5000)||!b.prompt.trim()||!valid(b.starterCode,20000))return json({error:'Enter a lesson title, programming question, starter code and select students.'},400);
+   const id=crypto.randomUUID();await db.batch([db.prepare('INSERT INTO python_lessons(id,owner_id,title,prompt,starter_code,demo_code) VALUES (?,?,?,?,?,?)').bind(id,u.id,b.title.trim(),b.prompt.trim(),b.starterCode,b.starterCode),...members(db,id,ids)]);return json({id,message:'Python lesson shared with the selected students.'});
+  }
+ }
+ const match=path.match(/^\/api\/python\/lessons\/([a-zA-Z0-9-]+)(?:\/(demo|settings|work|heartbeat|monitor|feedback))?$/);if(!match)return json({error:'Python action not found.'},404);
+ const l=await one(db,'SELECT * FROM python_lessons WHERE id=?',match[1]);if(!l)return json({error:'Python lesson not found.'},404);
+ const isOwner=own(u,l),member=u.role==='student'&&await one(db,'SELECT 1 yes FROM python_members WHERE lesson_id=? AND student_id=?',l.id,u.id);
+ if(!isOwner&&!member)return json({error:'This Python lesson is not assigned to your account.'},403);
+ if(!match[2]&&m==='GET'){
+  const lesson={...l};if(!isOwner&&!l.sharing){lesson.demo_code='';lesson.demo_output=''}
+  if(member){await db.prepare('INSERT OR IGNORE INTO python_work(lesson_id,student_id,code,last_seen) VALUES (?,?,?,CURRENT_TIMESTAMP)').bind(l.id,u.id,l.starter_code).run();return json({lesson,work:await one(db,'SELECT * FROM python_work WHERE lesson_id=? AND student_id=?',l.id,u.id)})}
+  return json({lesson,studentIds:(await read(db,'SELECT student_id FROM python_members WHERE lesson_id=?',l.id)).map(s=>s.student_id)});
+ }
+ if(match[2]==='demo'&&m==='POST'&&isOwner){
+  if(l.closed)return json({error:'This lesson has ended. Reopen it before sharing code.'},409);
+  if(!valid(b.code,20000)||!valid(b.output,12000)||typeof b.sharing!=='boolean')return json({error:'Check demonstration code and output length.'},400);
+  await db.prepare('UPDATE python_lessons SET demo_code=?,demo_output=?,sharing=?,revision=revision+1,updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(b.code,b.output,b.sharing?1:0,l.id).run();return json({message:'Teacher demonstration updated.'});
+ }
+ if(match[2]==='settings'&&m==='POST'&&isOwner){
+  if(!valid(b.title,160)||!b.title.trim()||!valid(b.prompt,5000)||!b.prompt.trim()||!valid(b.starterCode,20000)||typeof b.closed!=='boolean')return json({error:'Check lesson title, question and starter code.'},400);
+  const ids=Array.isArray(b.studentIds)&&b.studentIds.length===0?[]:await selectedStudents(db,b.studentIds);if(!ids)return json({error:'Choose active registered students.'},400);
+  await db.batch([db.prepare('UPDATE python_lessons SET title=?,prompt=?,starter_code=?,closed=?,revision=revision+1,updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(b.title.trim(),b.prompt,b.starterCode,b.closed?1:0,l.id),db.prepare('DELETE FROM python_members WHERE lesson_id=?').bind(l.id),...members(db,l.id,ids)]);return json({message:'Lesson question and student access saved.'});
+ }
+ if(match[2]==='heartbeat'&&m==='POST'&&member){if(l.closed)return json({closed:true});await db.prepare('UPDATE python_work SET last_seen=CURRENT_TIMESTAMP WHERE lesson_id=? AND student_id=?').bind(l.id,u.id).run();return json({seen:true})}
+ if(match[2]==='work'&&m==='POST'&&member){
+  if(l.closed)return json({error:'This lesson has ended. Your saved work is still available.'},409);
+  const kinds=['editing','running','success','error','stopped','submitted'];if(!valid(b.code,20000)||!valid(b.output,12000)||!kinds.includes(b.status)||!Number.isInteger(b.version)||b.version<0)return json({error:'Check program, output and saved version.'},400);
+  const result=await db.prepare("UPDATE python_work SET code=?,output=?,status=?,run_count=run_count+?,version=version+1,last_seen=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,submitted_at=CASE WHEN ?='submitted' THEN CURRENT_TIMESTAMP ELSE NULL END WHERE lesson_id=? AND student_id=? AND version=?").bind(b.code,b.output,b.status,b.status==='running'?1:0,b.status,l.id,u.id,b.version).run();
+  if(!result.meta.changes)return json({error:'This work changed in another tab. Reload the lesson before saving again.'},409);
+  if(b.status!=='editing')await db.prepare('INSERT INTO python_events(lesson_id,student_id,kind) VALUES (?,?,?)').bind(l.id,u.id,b.status).run();
+  return json({version:b.version+1,message:b.status==='submitted'?'Work submitted to your teacher.':'Classroom work saved.'});
+ }
+ if(match[2]==='monitor'&&m==='GET'&&isOwner)return json({lesson:{id:l.id,title:l.title,closed:l.closed},students:await read(db,"SELECT u.id,u.username,COALESCE(u.display_name,u.username) name,w.code,w.output,COALESCE(w.status,'not started') status,COALESCE(w.run_count,0) run_count,w.last_seen,w.updated_at,w.submitted_at,w.feedback FROM python_members m JOIN users u ON u.id=m.student_id LEFT JOIN python_work w ON w.lesson_id=m.lesson_id AND w.student_id=m.student_id WHERE m.lesson_id=? ORDER BY u.username",l.id),events:await read(db,'SELECT e.id,e.kind,e.created_at,u.username FROM python_events e JOIN users u ON u.id=e.student_id WHERE e.lesson_id=? ORDER BY e.id DESC LIMIT 50',l.id)});
+ if(match[2]==='feedback'&&m==='POST'&&isOwner){if(!valid(b.feedback,3000)||!await one(db,'SELECT 1 yes FROM python_members WHERE lesson_id=? AND student_id=?',l.id,Number(b.studentId)))return json({error:'Choose a student assigned to this lesson and feedback up to 3,000 characters.'},400);await db.prepare('UPDATE python_work SET feedback=? WHERE lesson_id=? AND student_id=?').bind(b.feedback,l.id,Number(b.studentId)).run();return json({message:'Feedback sent to the student.'})}
+ return json({error:'This action is not permitted.'},403);
+}
