@@ -1,3 +1,4 @@
+import {learningLab} from './learning-lab.js';
 import {learningWorkflow} from './learning-workflow.js';
 import {studentOverview} from './student-overview.js';
 import {pythonRequest} from './python-classroom.js';
@@ -175,6 +176,7 @@ async function handle(request,env){
 
  const activity=await loginActivityRequest(request,env,login);if(activity)return activity;
  if(login?.role==='student'&&route.startsWith('/api/teaching/'))return json({error:'This browser tab is signed in as a student. Open Staff login and sign in with your staff account, then reload this page.',code:'STAFF_LOGIN_REQUIRED'},403);
+ const lab=await learningLab(request,env,login,body);if(lab)return lab;
  const workflow=await learningWorkflow(request,env,login,body);if(workflow)return workflow;
  const overview=await studentOverview(request,env,login);if(overview)return overview;
  const python=await pythonRequest(request,env,login,body);if(python)return python;
