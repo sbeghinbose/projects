@@ -14,7 +14,7 @@ export async function revisionItems(db,id){
  const bank=await rows(db,'SELECT * FROM questions WHERE '+activeQuestion),now=Date.now();
  return bank.flatMap(q=>{const r=latest.get('id:'+q.id)||latest.get('text:'+q.question);if(!r)return [];const days=r.correct?7:2,due=Date.parse(r.at.replace(' ','T')+'Z')+days*86400000;return [{id:q.id,paper:q.paper,topic:q.topic,correct:!!r.correct,dueAt:new Date(due).toISOString(),due:due<=now}]});
 }
-const tables=['users','questions','scores','metadata','class_groups','group_members','exams','learning_attempts','announcements','password_reset_audit','question_submissions','question_flags','resources','accommodations','recovery_requests','revision_assignments','mistake_notebook','question_versions','exam_students','login_activity'];
+const tables=['users','questions','scores','metadata','class_groups','group_members','exams','learning_attempts','announcements','password_reset_audit','question_submissions','question_flags','resources','accommodations','recovery_requests','revision_assignments','mistake_notebook','question_versions','exam_students','login_activity','score_approvals','basic_questions','basic_practice_state','basic_attempts','python_lessons','python_members','python_work','python_events','python_scratch','python_assessments','python_feedback_messages','learning_feedback_reads','lab_activities','lab_members','lab_responses','lab_goals','lab_templates','lab_lesson_feedback'];
 export async function supportRequest(request,env,u,body,{hash,verify}={}){
  const url=new URL(request.url),p=url.pathname,m=request.method,db=env.DB;
  // Recovery requests never reveal whether a username exists. No password is changed here.
@@ -87,13 +87,13 @@ export async function supportRequest(request,env,u,body,{hash,verify}={}){
  }
  if(u.role==='admin'&&p==='/api/support/backup'&&m==='POST'){
   const account=await one(db,'SELECT password FROM users WHERE id=?',u.id);if(typeof body.currentPassword!=='string'||!await verify(body.currentPassword,account.password))return json({error:'Current administrator password is required.'},403);
-  const data={format:'beghin-mcq-backup-v1',createdAt:new Date().toISOString(),tables:{}};
+  const data={format:'beghin-mcq-backup-v2',createdAt:new Date().toISOString(),tables:{}};
   const snapshot=await db.batch(tables.map(t=>db.prepare('SELECT * FROM '+t)));for(let i=0;i<tables.length;i++)data.tables[tables[i]]=snapshot[i].results;
   return json(data);
  }
  if(u.role==='admin'&&p==='/api/support/restore'&&m==='POST'){
   const account=await one(db,'SELECT * FROM users WHERE id=?',u.id);if(typeof body.currentPassword!=='string'||!await verify(body.currentPassword,account.password))return json({error:'Current administrator password is required.'},403);
-  const b=body.backup;if(b?.format!=='beghin-mcq-backup-v1'||!b.tables||tables.some(t=>!Array.isArray(b.tables[t])))return json({error:'Unsupported backup file.'},400);
+  const b=body.backup;if(b?.format!=='beghin-mcq-backup-v2'||!b.tables||tables.some(t=>!Array.isArray(b.tables[t])))return json({error:'Use a complete v2 backup downloaded from the current site. Older backups need a managed migration so newer learning data is not lost.'},400);
   const count=tables.reduce((n,t)=>n+b.tables[t].length,0);if(count>20000)return json({error:'This backup is too large for browser restore. Contact the administrator for a managed restore.'},413);
   if(!b.tables.users.some(a=>a.id===u.id&&a.username===u.username&&a.role==='admin'))return json({error:'This backup does not contain the current administrator account.'},400);
   const protectedAdmins=await rows(db,'SELECT u.id,u.username FROM user_mfa m JOIN users u ON u.id=m.user_id WHERE m.enabled=1');if(protectedAdmins.some(a=>!b.tables.users.some(x=>x.id===a.id&&x.username===a.username&&x.role==='admin')))return json({error:'This backup does not preserve every administrator with two-factor authentication enabled.'},400);
@@ -102,6 +102,8 @@ export async function supportRequest(request,env,u,body,{hash,verify}={}){
   for(const r of b.tables.resources)if(r.url){try{const link=new URL(r.url);if(link.protocol!=='https:'||link.username||link.password)throw Error()}catch{return json({error:'Backup contains an invalid resource link.'},400)}}
   if(b.tables.users.some(a=>!['admin','staff','student'].includes(a.role)||typeof a.password!=='string')||b.tables.questions.some(q=>!['A','B','C','D'].includes(q.correct_option)||!['approved','pending','rejected'].includes(q.approval_state)))return json({error:'Backup contains invalid account or question values.'},400);
   for(const t of ['learning_attempts','scores','question_submissions'])for(const r of b.tables[t]){try{if(t==='learning_attempts'){if(!Array.isArray(JSON.parse(r.snapshot_json)))throw Error();JSON.parse(r.answers_json)}else if(t==='scores'&&r.review_json){if(!Array.isArray(JSON.parse(r.review_json)))throw Error()}else if(t==='question_submissions')JSON.parse(r.payload)}catch{return json({error:'Backup contains invalid saved question or answer data.'},400)}}
+  // Check declared relationships before allowing a destructive restore.
+  for(const t of tables){const refs=await rows(db,'PRAGMA foreign_key_list('+t+')');for(const ref of refs){if(!b.tables[ref.table])continue;const values=new Set(b.tables[ref.table].map(r=>r[ref.to]));if(b.tables[t].some(r=>r[ref.from]!==null&&!values.has(r[ref.from])))return json({error:'Backup contains a broken relationship in '+t+'. No data was changed.'},400)}}
   if(body.preview===true)return json({counts:Object.fromEntries(tables.map(t=>[t,b.tables[t].length])),createdAt:b.createdAt});
   if(body.confirmation!=='RESTORE ALL DATA')return json({error:'Type RESTORE ALL DATA after reviewing the backup.'},400);
   // Keep the current administrator password so an older backup cannot lock the owner out.

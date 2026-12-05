@@ -33,7 +33,7 @@ export async function learningLab(request,env,u,b={}){
   if(!teacher)return json({error:'Only staff can create activities.'},403);
   if(m!=='POST')return json({error:'Method not allowed.'},405);
   const ids=await selectedStudents(db,b.studentIds);
-  if(!kinds.includes(b.kind)||!text(b.title,160,true)||!text(b.prompt,12000,true)||!text(b.code,12000)||!text(b.expected,8000)||!text(b.hint,3000)||!ids||!Array.isArray(b.options)||b.options.length>6||b.options.some(x=>!text(x,300,true))||(b.kind==='poll'&&(b.options.length<2||new Set(b.options).size!==b.options.length)))return json({error:'Enter the activity details, select students, and use 2-6 distinct options for a poll.'},400);
+  if(!kinds.includes(b.kind)||!text(b.title,160,true)||!text(b.prompt,20000,true)||!text(b.code,12000)||!text(b.expected,8000)||!text(b.hint,3000)||!ids||!Array.isArray(b.options)||b.options.length>6||b.options.some(x=>!text(x,300,true))||(b.kind==='poll'&&(b.options.length<2||new Set(b.options).size!==b.options.length)))return json({error:'Enter the activity details, select students, and use 2-6 distinct options for a poll.'},400);
   const id=crypto.randomUUID();await db.batch([db.prepare('INSERT INTO lab_activities(id,owner_id,kind,title,prompt,code,expected,hint,options_json) VALUES(?,?,?,?,?,?,?,?,?)').bind(id,u.id,b.kind,b.title.trim(),b.prompt,b.code,b.expected,b.hint,JSON.stringify(b.kind==='poll'?b.options:[])),...ids.map(s=>db.prepare('INSERT INTO lab_members(activity_id,student_id) VALUES(?,?)').bind(id,s))]);return json({id,message:'Activity shared with your selected students.'});
  }
  const match=p.match(/^\/api\/lab\/activities\/([a-zA-Z0-9-]+)(?:\/(response|report|state))?$/);if(!match)return json({error:'Not found.'},404);
