@@ -1,3 +1,4 @@
+import {syllabusFiles} from './syllabus-files.js';
 import {learningEnhancements} from './learning-enhancements.js';
 import {learningLab} from './learning-lab.js';
 import {learningWorkflow} from './learning-workflow.js';
@@ -175,6 +176,7 @@ async function handle(request,env){
 
  }
 
+ const syllabusDownload=await syllabusFiles(request,env,login);if(syllabusDownload)return syllabusDownload;
  const activity=await loginActivityRequest(request,env,login);if(activity)return activity;
  if(login?.role==='student'&&route.startsWith('/api/teaching/'))return json({error:'This browser tab is signed in as a student. Open Staff login and sign in with your staff account, then reload this page.',code:'STAFF_LOGIN_REQUIRED'},403);
  const enhancements=await learningEnhancements(request,env,login,body);if(enhancements)return enhancements;

@@ -1,0 +1,17 @@
+{
+  "syllabus": "2029-2031",
+  "questions": 4400,
+  "chapters": 11,
+  "levels": [
+    "easy",
+    "medium",
+    "intermediate",
+    "hard"
+  ],
+  "perChapterPerLevel": 100,
+  "sourceFile": "IGCSE_0478_4400_Graded_MCQs.docx",
+  "sourceSha256": "62fec8e17c725ddd296fcc9ea1c8f2cfe6917d1e162c8005e53306cd7f3462ed",
+  "syllabusFile": "763431-2029-2031-syllabus.pdf",
+  "syllabusSha256": "72388743a9a437f4dbd2be21e17d3ae0c582fdfa8c114447825d28bfcb192d54",
+  "notes": "Practice difficulty labels and answer keys are transcribed from the supplied document; these are not official Cambridge difficulty ratings. Existing 2026-2029 questions, schedules, attempts and marks are retained."
+}

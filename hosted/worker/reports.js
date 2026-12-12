@@ -78,9 +78,9 @@ export async function reportRequest(request,env,login){
 
   let restricted=topic;if(login.role==='staff'&&login.subject_title){const assigned=`${login.assigned_paper} — ${login.subject_title}`;if(topic&&topic!==assigned)return json({error:'Reports are restricted to your assigned subject'},403);restricted=assigned}
 
-  const args=[range.start,range.end];let filter='';if(restricted){filter=' AND s.topic=?';args.push(restricted)}
+  const syllabus=url.searchParams.get('syllabus')||'2026-2029';if(!['2026-2029','2029-2031'].includes(syllabus))return json({error:'Choose a supported syllabus.'},400);const args=[range.start,range.end,syllabus];let filter='';if(restricted){filter=' AND s.topic=?';args.push(restricted)}
 
-  const data=(await env.DB.prepare(`SELECT s.id,s.student_id,s.score,s.total,s.topic,s.attempted_at,u.username,u.display_name,u.student_number,u.class_name FROM scores s JOIN users u ON u.id=s.student_id WHERE COALESCE(s.mode,'exam')='exam' AND s.attempted_at>=? AND s.attempted_at<?${filter} ORDER BY s.attempted_at,s.id LIMIT 5001`).bind(...args).all()).results;
+  const data=(await env.DB.prepare(`SELECT s.id,s.student_id,s.score,s.total,s.topic,s.attempted_at,u.username,u.display_name,u.student_number,u.class_name FROM scores s JOIN users u ON u.id=s.student_id LEFT JOIN exams e ON e.id=s.exam_id WHERE COALESCE(s.mode,'exam')='exam' AND s.attempted_at>=? AND s.attempted_at<? AND COALESCE(e.syllabus,'2026-2029')=?${filter} ORDER BY s.attempted_at,s.id LIMIT 5001`).bind(...args).all()).results;
 
   if(data.length>5000)return json({error:'Too many attempts. Select a particular topic.'},413);
 
@@ -88,7 +88,7 @@ export async function reportRequest(request,env,login){
 
   const analysis=analyze(attempts,benchmark);
 
-  report={kind,date,timeZone,analysis,attempts,title:'Daily Student Marks and Exam Analysis',subtitle:`Exam day: ${date} | Timezone: ${timeZone} | ${restricted||'All permitted subjects'}`,generatedBy:login.display_name||login.username,summary:[['Attempts',analysis.attempts],['Unique students',analysis.students],['Average percentage',analysis.averagePercentage??'N/A'],['Highest percentage',analysis.highestPercentage??'N/A'],['Lowest percentage',analysis.lowestPercentage??'N/A'],['Pass benchmark (%)',benchmark],['At or above benchmark',analysis.passed],['Below benchmark',analysis.belowBenchmark],['Pass rate (%)',analysis.passRate??'N/A'],['Method','Exam attempts submitted on the selected local day are included; repeat attempts count separately. Practice is excluded.']],headers:['Attempt','Student name','Username','Student number','Class','Subject / Paper','Marks','Maximum marks','Percentage','Submission time','Benchmark outcome'],rows:attempts.map(a=>[a.attemptId,a.name,a.username,safe(a.studentNumber),safe(a.className),a.subject,a.marks,a.totalMarks,a.percentage,a.time,a.percentage>=benchmark?'At/above benchmark':'Below benchmark'])};
+  report={kind,date,timeZone,analysis,attempts,title:'Daily Student Marks and Exam Analysis',subtitle:`Syllabus: ${syllabus} | Exam day: ${date} | Timezone: ${timeZone} | ${restricted||'All permitted subjects'}`,generatedBy:login.display_name||login.username,summary:[['Attempts',analysis.attempts],['Unique students',analysis.students],['Average percentage',analysis.averagePercentage??'N/A'],['Highest percentage',analysis.highestPercentage??'N/A'],['Lowest percentage',analysis.lowestPercentage??'N/A'],['Pass benchmark (%)',benchmark],['At or above benchmark',analysis.passed],['Below benchmark',analysis.belowBenchmark],['Pass rate (%)',analysis.passRate??'N/A'],['Method','Exam attempts submitted on the selected local day are included; repeat attempts count separately. Practice is excluded.']],headers:['Attempt','Student name','Username','Student number','Class','Subject / Paper','Marks','Maximum marks','Percentage','Submission time','Benchmark outcome'],rows:attempts.map(a=>[a.attemptId,a.name,a.username,safe(a.studentNumber),safe(a.className),a.subject,a.marks,a.totalMarks,a.percentage,a.time,a.percentage>=benchmark?'At/above benchmark':'Below benchmark'])};
 
  }else return json({error:'Report not found'},404);
 

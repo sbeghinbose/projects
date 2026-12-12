@@ -120,6 +120,20 @@
       "when": 1797003312241,
       "tag": "0016_foundation_easy_questions",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1797066561496,
+      "tag": "0017_syllabus_workspaces",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1797066561497,
+      "tag": "0018_2029_graded_mcqs",
+      "breakpoints": true
     }
   ]
 }

@@ -51,3 +51,6 @@ Learning workflow: My Tasks combines assigned exams and Python lessons with opti
 
 Easy exams now have a separate 500-question foundation pool (50 per existing chapter), bringing the bank to 5,000 questions. Easy uses direct recall and single-gate reasoning; imported unrated questions are never substituted. Staff see per-level availability before scheduling. Existing attempts retain their snapshots.
 
+
+Staff login now opens separate 2026-2029 and 2029-2031 syllabus workspaces. The original 5,000 questions, schedules and saved attempts remain in 2026-2029. The new owner-supplied 4,400-question bank has 11 chapters with 100 Easy, Medium, Intermediate and Hard questions per chapter. Questions, exam schedules, student selection, submission review and daily reports use the selected syllabus. A staff-only download serves the original 2029-2031 syllabus PDF. See hosted/syllabus-2029-manifest.json for source hashes.
+
