@@ -1,5 +1,7 @@
+import {buildPseudoRuntime} from './ui/build-pseudo-runtime.mjs';
 import {build} from 'esbuild';
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync,readdirSync} from 'node:fs';
+buildPseudoRuntime();
 await build({entryPoints:['ui/importer.js'],bundle:true,platform:'browser',format:'iife',target:'es2022',outfile:'public/importer.js',minify:true});
 const assets={};for(const name of readdirSync('public').filter(n=>/\.(html|js|css)$/.test(n)))assets['/'+name]=readFileSync('public/'+name,'utf8');assets['/']=assets['/index.html'];writeFileSync('assets.json',JSON.stringify(assets));
 mkdirSync('dist/server',{recursive:true});mkdirSync('dist/.openai',{recursive:true});

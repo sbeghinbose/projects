@@ -1,3 +1,4 @@
+import {pseudoRequest} from './pseudo-classroom.js';
 import {syllabusFiles} from './syllabus-files.js';
 import {learningEnhancements} from './learning-enhancements.js';
 import {learningLab} from './learning-lab.js';
@@ -183,6 +184,7 @@ async function handle(request,env){
  const lab=await learningLab(request,env,login,body);if(lab)return lab;
  const workflow=await learningWorkflow(request,env,login,body);if(workflow)return workflow;
  const overview=await studentOverview(request,env,login);if(overview)return overview;
+ const pseudo=await pseudoRequest(request,env,login,body);if(pseudo)return pseudo;
  const python=await pythonRequest(request,env,login,body);if(python)return python;
  const basic=await basicPracticeRequest(request,env,login,body);if(basic)return basic;
  const boundary=await studentBoundary(request,env,login,body);if(boundary)return boundary;

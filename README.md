@@ -54,3 +54,6 @@ Easy exams now have a separate 500-question foundation pool (50 per existing cha
 
 Staff login now opens separate 2026-2029 and 2029-2031 syllabus workspaces. The original 5,000 questions, schedules and saved attempts remain in 2026-2029. The new owner-supplied 4,400-question bank has 11 chapters with 100 Easy, Medium, Intermediate and Hard questions per chapter. Questions, exam schedules, student selection, submission review and daily reports use the selected syllabus. A staff-only download serves the original 2029-2031 syllabus PDF. See hosted/syllabus-2029-manifest.json for source hashes.
 
+
+Pseudocode Studio is available to staff and students. It includes a bounded Cambridge-style teaching interpreter, local isolated execution, output, recorded variable tracing, predictions, examples, private practice, selected-student classrooms, live demonstrations, student activity monitoring, submissions, feedback and device draft recovery. Help lists the supported subset and limits; it is not a full exam-language compiler. Pseudocode records are included in administrator backups. Existing Python and MCQ permissions remain separate.
+
