@@ -1,3 +1,4 @@
+import {pastPapersRequest} from './past-papers.js';
 import {pseudoRequest} from './pseudo-classroom.js';
 import {syllabusFiles} from './syllabus-files.js';
 import {learningEnhancements} from './learning-enhancements.js';
@@ -184,6 +185,7 @@ async function handle(request,env){
  const lab=await learningLab(request,env,login,body);if(lab)return lab;
  const workflow=await learningWorkflow(request,env,login,body);if(workflow)return workflow;
  const overview=await studentOverview(request,env,login);if(overview)return overview;
+ const papers=await pastPapersRequest(request,env,login,body);if(papers)return papers;
  const pseudo=await pseudoRequest(request,env,login,body);if(pseudo)return pseudo;
  const python=await pythonRequest(request,env,login,body);if(python)return python;
  const basic=await basicPracticeRequest(request,env,login,body);if(basic)return basic;
