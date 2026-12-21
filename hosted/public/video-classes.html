@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Classes | Coding Lab</title>
+<link rel="stylesheet" href="/portal.css">
+<script src="/session-context.js"></script>
+</head>
+<body>
+<header><h1>Video Classes</h1><nav><a id="dashboard" href="/student.html">Dashboard</a><button id="refresh" class="secondary">Refresh</button></nav></header>
+<main>
+<p id="message" role="status"></p>
+<section class="card" id="staffPanel" hidden>
+<h2>Schedule a video class</h2>
+<p>Create a meeting in Zoom or Google Meet, then paste its join link. Use the Zoom Waiting Room or restricted meeting access in Google Meet to control who enters the meeting.</p>
+<form id="classForm">
+<label>Class title<input id="title" required maxlength="160"></label>
+<label>Meeting link<input id="meeting" type="url" maxlength="2048" required placeholder="https://meet.google.com/…"></label>
+<div class="grid">
+<label>Starts<input id="starts" type="datetime-local" required></label>
+<label>Ends<input id="ends" type="datetime-local" required></label>
+</div>
+<p>Times use your device's time zone.</p>
+<label>Class group<select id="group"><option value="">Choose a group</option></select></label>
+<button type="button" id="selectGroup" class="secondary">Select group members</button>
+<div id="recipients" class="scroll"></div>
+<div class="actions"><button type="submit" id="save">Schedule class</button><button type="button" id="cancelEdit" class="secondary" hidden>Cancel editing</button></div>
+</form>
+</section>
+<section class="card"><h2 id="listTitle">Your video classes</h2><div id="classes"></div></section>
+</main>
+<script src="/student-picker.js"></script>
+<script src="/video-classes.js"></script>
+<script src="/accessibility.js"></script>
+</body>
+</html>

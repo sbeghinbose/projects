@@ -1,3 +1,4 @@
+import {videoClasses} from './video-classes.js';
 import {pastPapersRequest} from './past-papers.js';
 import {pseudoRequest} from './pseudo-classroom.js';
 import {syllabusFiles} from './syllabus-files.js';
@@ -189,6 +190,7 @@ async function handle(request,env){
  const pseudo=await pseudoRequest(request,env,login,body);if(pseudo)return pseudo;
  const python=await pythonRequest(request,env,login,body);if(python)return python;
  const basic=await basicPracticeRequest(request,env,login,body);if(basic)return basic;
+ const video=await videoClasses(request,env,login,body);if(video)return video;
  const boundary=await studentBoundary(request,env,login,body);if(boundary)return boundary;
  const access=await accessRequest(request,env,login,body);if(access)return access;
  const mfa=await mfaRequest(request,env,login,body,verify);if(mfa)return mfa;
