@@ -1,9 +1,17 @@
-﻿# Free Cloudflare public address
+# Coding Lab hosting
 
-This Worker provides a workers.dev URL for the existing MCQ portal without buying a domain. It forwards requests to the existing Sites app, which remains the backend and stores the shared question bank, accounts, sessions, and marks. Do not shut down or unpublish that backend.
+Coding Lab runs on the beghin-mcq Cloudflare Worker with the coding-lab-data D1 database. The public address is https://beghin-mcq.beghin.workers.dev/.
 
-The proxy has a fixed upstream, streams downloads, preserves secure session cookies, validates write-request origins, and rewrites same-backend redirects to the public address. It does not copy account data into source control.
+From the repository root, install the dependencies declared in hosted and run its build:
 
-Deploy on Cloudflare Workers Free using Wrangler and the owner's Cloudflare account. The final URL is returned after deployment; no URL is reserved by these source files alone.
+```sh
+cd hosted
+npm ci
+node build.mjs
+cd ../public-host
+npx wrangler deploy --config wrangler.direct.jsonc
+```
 
-The Free plan has usage limits. Do not enable a paid subscription for this project without the owner's agreement.
+The Cloudflare account owner needs permission to deploy the Worker and manage its D1 binding. Keep the existing Worker secrets and D1 database when deploying updates. Keep database backups and credentials outside this repository.
+
+The original wrangler.jsonc and worker.js are retained for reference to the former reverse proxy. Use wrangler.direct.jsonc for deployments of the active site.

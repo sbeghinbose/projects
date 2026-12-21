@@ -2,9 +2,9 @@
 
 Public website: https://beghin-mcq.beghin.workers.dev/
 
-The Cloudflare public host forwards to the existing Sites backend, preserving the same database and accounts. Keep the Sites backend published.
+The Cloudflare Worker serves the portal directly and uses the coding-lab-data D1 database in the owner's Cloudflare account.
 
-Open this HTTPS link on computers and smartphones. GitHub stores the source; the public app runs on Sites with Cloudflare D1 persistence. Your computer can be switched off.
+Open this HTTPS link on computers and smartphones. GitHub stores the source, and Cloudflare runs the portal and database.
 
 - 4,500 questions across ten topics: 2,300 for Paper 1 and 2,200 for Paper 2. Practice can select 50 questions per attempt.
 - Student-only registration; existing staff accounts are migrated privately.
@@ -15,7 +15,7 @@ Open this HTTPS link on computers and smartphones. GitHub stores the source; the
 
 The root contains the original Express/SQLite app. Run `npm ci` and `npm start` to use it locally.
 
-`hosted/` contains the deployed Cloudflare Worker version, public HTML/JS, question bank, and schema migrations. Run `npm ci` and `npm run build` within that folder to build it. It requires a D1 binding named `DB`; production deployment is managed through Sites. Building or pushing to this GitHub repository alone does not redeploy the hosted Site.
+`hosted/` contains the Worker source, public HTML and JavaScript, question bank, and schema migrations. Run `npm ci` and `npm run build` in that folder, then deploy with Wrangler using `public-host/wrangler.direct.jsonc`. The Worker requires a D1 binding named `DB`. Pushing to GitHub saves the source.
 
 User accounts, password hashes, quiz results, sessions, and bootstrap secrets are not stored in this repository. The existing accounts were transferred through a secret hosting environment value.
 

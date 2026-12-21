@@ -1,0 +1,18 @@
+{
+  "name": "beghin-mcq",
+  "main": "worker-direct.js",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "account_id": "1691d296bfad8f863859bcabaa907512",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "coding-lab-data",
+      "database_id": "0242bb5f-5fa8-4874-9f4a-f37e92be27e5"
+    }
+  ]
+}
